@@ -405,8 +405,10 @@ function readings(){
 function rainSummary(){
   const h=D.hourly,pp=h.precipitation_probability.slice(I,I+24);
   const k=pp.findIndex(x=>x>=50);
-  if(k===0) return `Rain or snow is likely now and for the next few hours (${pp[0]}%).`;
-  if(k>0) return `Rain likely from around ${hr(h.time[I+k])} (${pp[k]}% chance).`;
+  // Snow at or below 0°C, mixed up to 2°C (surface temperature at that hour).
+  const kind=j=>{const t=h.temperature_2m[I+j];return t<=0?'Snow':t<=2?'Rain or snow':'Rain'};
+  if(k===0) return `${kind(0)} is likely now and for the next few hours (${pp[0]}%).`;
+  if(k>0) return `${kind(k)} is likely from around ${hr(h.time[I+k])} (${pp[k]}% chance).`;
   const m=max(pp);
   return m<20?'Dry for the next 24 hours.':`Mostly dry, with a small chance of showers (up to ${m}%).`;
 }

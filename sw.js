@@ -1,5 +1,5 @@
 // ponytail: bump V whenever any app file changes, or installed copies keep the old version.
-const V = 'skyreader-v3';
+const V = 'skyreader-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   ...['ci','halo','mack','fair','tcu','anvil','shelf','mamma','lent','red','dew'].map(k => `img/${k}.jpg`),
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
